@@ -25,6 +25,9 @@ export default function install(alasql, internal) {
 		nullOrder: 'v4',
 		// The order of the rows of UNION, EXCEPT and INTERSECT. No code reads it yet
 		setOperationOrder: 'v4',
+		// Where the rows of one INSERT go when a trigger replaces the table: 'v4' finds the table
+		// again for each row, 'once' keeps the table the statement started with (#3307)
+		insertTable: 'v4',
 	};
 
 	// Counts the changes. It is part of the key of the statement cache (cacheKey in core.js)
